@@ -1,62 +1,62 @@
-# Какие данные собирает AI-коуч
+# What data AI Coach collects
 
-<!-- Политика конфиденциальности. Скрипт релиза (scripts/release-helper.py) кладёт копию в PRIVACY.md публичного
-репозитория релизов, поэтому ссылки — полные. -->
+<!-- Privacy policy. The release script (scripts/release-helper.py) copies it to PRIVACY.md of the public releases
+repo, so links are absolute. -->
 
-Коротко: коуч запоминает, на каких сайтах и сколько времени вы провели.
-Всё хранится только на вашем компьютере и никуда не отправляется — ни разработчикам, ни кому-то ещё.
-В интернет коуч ходит только за обновлениями — на GitHub, без ваших данных.
+In short: the coach remembers which sites you spent time on and for how long.
+Everything stays on your computer only and is sent nowhere — not to the developers, not to anyone else.
+The coach goes online only for updates — to GitHub, without your data.
 
-## Что видит расширение
+## What the extension sees
 
-- **Имя сайта в активной вкладке**, например `www.youtube.com`, — когда вы переключаете вкладку или окно, открываете во вкладке другой адрес, блокируете экран или возвращаетесь, и ещё раз в минуту.
-  Адрес страницы расширение видит, но берёт из него только имя сайта: адрес, заголовок и текст страницы не сохраняются и не передаются.
-- **Заблокирован ли экран и в фокусе ли браузер** — чтобы не считать время, когда вас нет за компьютером.
+- **The site name in the active tab**, for example `www.youtube.com`, — when you switch a tab or window, open another address in a tab, lock the screen or come back, and once a minute.
+  The extension sees the page address but takes only the site name from it: the address, title and text of the page are not stored or sent.
+- **Whether the screen is locked and the browser is in focus** — so as not to count time when you are away from the computer.
 
-В режиме инкогнито и на служебных страницах браузера расширение ничего не записывает.
-Расширение встраивается в каждую страницу только затем, чтобы показать на ней свои окна; содержимое страниц оно не читает.
+In incognito mode and on the browser's internal pages the extension records nothing.
+The extension is embedded in every page only to show its windows there; it does not read page content.
 
-## Что сохраняется
+## What is stored
 
-| Что | Зачем | Где |
+| What | Why | Where |
 |---|---|---|
-| Ваши ответы про сайты: «Полезный», «Отвлекающий», «Не отслеживать» | чтобы не спрашивать снова | папка данных |
-| Время на полезных и отвлекающих сайтах: сайт, когда начали и закончили | отчёт за день | папка данных |
-| Имя последнего сайта, до закрытия браузера | не отправлять одно и то же переключение дважды | браузер |
-| Неотправленные события: имя сайта и время, до 7 дней | если локальный сервер AI-коуча ещё не запущен, время не теряется | браузер |
-| Копии списка сайтов и отчётов за 7 последних открытых дней | страница коуча работает, даже когда локальный сервер не запущен | браузер |
-| Случайный номер браузера и счётчик событий | одно и то же время не посчитается дважды | браузер и папка данных |
-| Адрес локального сервера и ключ доступа к нему | посторонние сайты не могут читать и менять ваши данные | браузер и папка данных |
-| Журнал ошибок локального сервера | разобраться, если что-то сломалось; сайтов и времени в нём нет | папка данных |
-| Когда проверяли обновление и какая версия вышла | показать «Обновить» | браузер |
-| Скачанный установщик обновления | открыть его по кнопке «Обновить» | папка данных, до следующего обновления |
+| Your answers about sites: "Useful", "Distracting", "Don't track" | so as not to ask again | data folder |
+| Time on useful and distracting sites: the site, when you started and finished | daily report | data folder |
+| The name of the last site, until the browser is closed | not to send the same switch twice | browser |
+| Unsent events: site name and time, up to 7 days | if the AI Coach local server is not running yet, time is not lost | browser |
+| Copies of the site list and reports for the last 7 opened days | the coach page works even when the local server is not running | browser |
+| A random browser number and an event counter | the same time is not counted twice | browser and data folder |
+| The local server address and its access key | other sites cannot read or change your data | browser and data folder |
+| The local server error log | to find out what broke if something breaks; no sites or time in it | data folder |
+| When the update was checked and which version is out | to show "Update" | browser |
+| The downloaded update installer | to open it with the "Update" button | data folder, until the next update |
 
-На сайтах, которые вы ещё не отметили или отметили «Не отслеживать», время не записывается.
+On sites you have not marked yet or marked "Don't track", time is not recorded.
 
-Папка данных:
+Data folder:
 
-| Система | Где |
+| System | Where |
 |---|---|
 | macOS | `~/Library/Application Support/ai-coach` |
 | Windows | `%LOCALAPPDATA%\ai-coach` |
-| Linux | `$XDG_DATA_HOME/ai-coach`, обычно `~/.local/share/ai-coach` |
+| Linux | `$XDG_DATA_HOME/ai-coach`, usually `~/.local/share/ai-coach` |
 
-## Куда уходят данные
+## Where data goes
 
-Никуда.
-Расширение обращается к локальному серверу AI-коуча на этом же компьютере (адрес `127.0.0.1`; другой можно указать вручную в «Настройках») и к программе, которая этот сервер запускает.
+Nowhere.
+The extension talks to the AI Coach local server on the same computer (address `127.0.0.1`; another one can be set by hand in "Settings") and to the program that starts this server.
 
-Наружу — только за обновлениями, на GitHub, в публичный репозиторий [Intention-man/ai-coach-releases](https://github.com/Intention-man/ai-coach-releases):
+Outside — only for updates, to GitHub, to the public repository [Intention-man/ai-coach-releases](https://github.com/Intention-man/ai-coach-releases):
 
-- расширение при запуске браузера, раз в 6 часов и при открытии страницы коуча скачивает файл с номером последней версии (`latest.json`);
-- по кнопке «Обновить» программа скачивает оттуда же новый установщик.
+- the extension downloads the file with the latest version number (`latest.json`) when the browser starts, every 6 hours and when the coach page opens;
+- with the "Update" button the program downloads the new installer from the same place.
 
-В этих запросах нет ваших сайтов, времени и ответов; GitHub видит, как при любом скачивании, адрес вашего подключения и время запроса.
-Рекламы и аналитики нет.
-Если это изменится — например, коучу понадобится ИИ-модель в интернете, — сначала изменится это описание.
+These requests contain none of your sites, time or answers; GitHub sees, as with any download, your connection address and the request time.
+There are no ads and no analytics.
+If this changes — for example, if the coach needs an AI model on the internet — this description changes first.
 
-## Как остановить и удалить
+## How to stop and delete
 
-- Сайт: в разделе «Сайты» выберите «Не отслеживать» — учёт остановится, уже собранное время останется.
-- Программу и расширение — по [инструкции](https://github.com/Intention-man/ai-coach-releases#удаление); собранное при этом остаётся в папке данных.
-- Собранное — удалите папку данных; копии в браузере браузер сотрёт сам, когда удалите расширение.
+- A site: in the "Sites" section choose "Don't track" — tracking stops, the time already collected stays.
+- The program and the extension — by the [guide](https://github.com/Intention-man/ai-coach-releases#uninstall); the collected data stays in the data folder.
+- The collected data — delete the data folder; the browser erases its copies by itself when you remove the extension.

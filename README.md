@@ -1,46 +1,48 @@
-# AI-коуч: установка, обновление, удаление
+# AI Coach: install, update, uninstall
 
-<!-- Инструкция для пользователя. Скрипт релиза (scripts/release-helper.py) кладёт её копию в README публичного
-репозитория релизов, поэтому ссылки — полные: относительные там не откроются. Заголовок «Удаление» не
-переименовывать: на него ведёт браузер после удаления расширения (якорь #удаление в frontend/extension/utils/release.ts). -->
+<!-- User guide. The release script (scripts/release-helper.py) copies it to the README of the public releases
+repo, so links are absolute: relative ones would not open there. Do not rename the "Uninstall" heading: the browser
+opens it after the extension is removed (anchor #uninstall in frontend/extension/utils/release.ts). The hidden
+anchor above it is the old Russian one: 0.1.x extensions still open it. -->
 
-AI-коуч следит, на каких сайтах уходит время, и мягко возвращает к важному.
-Он состоит из двух частей: **расширения** для браузера и **локального сервера** — программы на компьютере, которая хранит ваши данные и решает, когда вмешаться.
-Всё хранится только на вашем компьютере ([какие данные и куда](https://github.com/Intention-man/ai-coach-releases/blob/main/PRIVACY.md)).
+AI Coach tracks which sites take your time and gently brings you back to what matters.
+It has two parts: a browser **extension** and a **local server** — a program on your computer that keeps your data and decides when to step in.
+Everything stays on your computer only ([what data and where it goes](https://github.com/Intention-man/ai-coach-releases/blob/main/PRIVACY.md)).
 
-| Что нужно | |
+| You need | |
 |---|---|
-| Компьютер | Mac с процессором Apple (M1 и новее) или Windows 10/11 |
-| Браузер | Chrome или Яндекс.Браузер; на Windows Яндекс.Браузер — после публикации расширения в Chrome Web Store |
+| Computer | Mac with an Apple processor (M1 or newer) or Windows 10/11 |
+| Browser | Chrome or Yandex Browser; on Windows, Yandex Browser after the extension is published in the Chrome Web Store |
 
-## Установка
+## Install
 
-1. Поставьте расширение AI-коуч в браузер.
-2. Скачайте локальный сервер для своей системы:
-   - [для Mac](https://github.com/Intention-man/ai-coach-releases/releases/latest/download/ai-coach-helper.pkg);
-   - [для Windows](https://github.com/Intention-man/ai-coach-releases/releases/latest/download/ai-coach-helper-setup.exe).
-3. Откройте скачанный файл.
-   У программы пока нет платной подписи, поэтому система предупредит о неизвестном разработчике — это ожидаемо:
-   - **Mac**: нажмите «Готово», откройте «Системные настройки → Конфиденциальность и безопасность» и внизу нажмите «Открыть всё равно»; в установщике — «Продолжить» и «Установить», пароль не нужен;
-   - **Windows**: в окне «Windows защитила ваш компьютер» нажмите «Подробнее», затем «Выполнить в любом случае»; в установщике — «Далее» и «Установить».
-4. Откройте страницу коуча (значок AI-коуча в панели браузера) — коуч сам найдёт локальный сервер и будет на связи.
+1. Add the AI Coach extension to your browser.
+2. Download the local server for your system:
+   - [for Mac](https://github.com/Intention-man/ai-coach-releases/releases/latest/download/ai-coach-helper.pkg);
+   - [for Windows](https://github.com/Intention-man/ai-coach-releases/releases/latest/download/ai-coach-helper-setup.exe).
+3. Open the downloaded file. The system shows a warning first:
+   - **Mac**: click "Done", open "System Settings → Privacy & Security", click "Open Anyway" at the bottom and again in the next window, confirm with Touch ID or your password; in the installer click "Continue" and "Install";
+   - **Windows**: in the "Windows protected your PC" window click "More info", then "Run anyway"; in the installer click "Next" and "Install".
+4. Open the coach page (the AI Coach icon in the browser toolbar) — the coach finds the local server by itself and connects.
 
-Расширение без локального сервера само подскажет, что скачать: на странице коуча будет кнопка для вашей системы.
+Without the local server, the extension tells you what to download: the coach page shows a button for your system.
 
-## Обновление
+## Update
 
-Расширение обновляет браузер.
-Когда выходит новая версия локального сервера, на значке AI-коуча появляется синяя стрелка, а на странице коуча — кнопка «Обновить».
-Нажмите её и пройдите открывшийся установщик — второй раз разрешать в настройках не нужно.
+The browser updates the extension.
+When a new version of the local server is out, a blue arrow appears on the AI Coach icon and an "Update" button on the coach page.
+Click it and go through the installer that opens — no need to allow it in the settings a second time.
 
-## Удаление
+<a id="удаление"></a> <!-- cyrillic-ok: anchor of 0.1.x extensions -->
 
-Собранные данные при удалении программы остаются в папке данных; чтобы удалить и их, удалите эту папку ([где она](https://github.com/Intention-man/ai-coach-releases/blob/main/PRIVACY.md)).
+## Uninstall
 
-- **Mac**: на странице коуча откройте «Настройки» → «Удалить локальный сервер AI-коуча» и подтвердите; потом удалите расширение в браузере.
-  Расширение уже удалено — в Finder нажмите Cmd+Shift+G, вставьте `~/Library/Application Support/ai-coach-helper` и перенесите эту папку в Корзину.
-- **Windows**: «Параметры → Приложения → AI-коуч → Удалить»; потом удалите расширение в браузере.
+Uninstalling the program keeps the collected data in the data folder; to delete it too, delete that folder ([where it is](https://github.com/Intention-man/ai-coach-releases/blob/main/PRIVACY.md)).
 
-## Не получается
+- **Mac**: on the coach page open "Settings" → "Remove the AI Coach local server" and confirm; then remove the extension in the browser.
+  Extension already removed — in Finder press Cmd+Shift+G, paste `~/Library/Application Support/ai-coach-helper` and move this folder to the Trash.
+- **Windows**: "Settings → Apps → AI Coach → Uninstall"; then remove the extension in the browser.
 
-[Напишите о проблеме](https://github.com/Intention-man/ai-coach-releases/issues) — что делали и что увидели.
+## Something doesn't work
+
+[Report the problem](https://github.com/Intention-man/ai-coach-releases/issues) — what you did and what you saw.
